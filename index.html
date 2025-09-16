@@ -1,0 +1,758 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="description" content="Закажите самые вкусные хинкалы в Ленинауле, Хасавюрте и Калининауле. Хинкальная Заиры предлагает более 20 видов с доставкой." />
+<meta name="keywords" content="хинкалы, хинкалы на заказ, хинкальная заиры, хинкалы ленинаул, хинкалы хасавюрт, хинкалы калининаул, дагестанская кухня" />
+<title>Хинкальная Заиры - лучшие хинкалы на заказ</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+<style>
+  :root {
+    --primary: #FF7F50;
+    --primary-dark: #E76A3D;
+    --gold: #FFD700;
+    --background: #8B4513;
+    --header-bg: #A0522D;
+    --font-color: #fff;
+    --text-color: #333;
+    --shadow: 0 4px 6px rgba(0,0,0,0.1);
+    --border-radius: 8px;
+  }
+
+  body {
+    margin: 0;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: var(--background);
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+    color: var(--text-color);
+  }
+
+  /* Навигация */
+  nav {
+    background-color: var(--header-bg);
+    box-shadow: var(--shadow);
+    padding: 1rem 2rem;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+  }
+  .nav-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  /* Логотип с изображением */
+  .logo {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-family: 'Brush Script MT', cursive;
+    font-size: 1.8rem;
+    color: var(--gold);
+  }
+  .logo-img {
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    overflow: hidden;
+    border: 2px solid var(--gold);
+  }
+  .logo-img img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+  .logo span {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  }
+  /* Цвет и эффекты для шрифта и иконок */
+  .nav-link, .logo, .mobile-menu-btn {
+    color: #ffd700; /* золотой цвет */
+  }
+  /* Бургер */
+  .mobile-menu-btn {
+    display: none;
+    background: none;
+    border: none;
+    font-size: 1.8rem;
+    cursor: pointer;
+  }
+
+  /* Меню для мобильных */
+  .nav-links {
+    display: flex;
+    gap: 1.5rem;
+  }
+  .nav-links a {
+    text-decoration: none;
+    font-weight: 600;
+    padding: 0.5rem 1rem;
+    border-radius: var(--border-radius);
+  }
+  .nav-links a:hover {
+    background-color: rgba(255,255,255,0.2);
+    color: #ffd700;
+  }
+
+  /* Контейнер */
+  .container {
+    flex: 1;
+    max-width: 1200px;
+    margin: 2rem auto;
+    padding: 0 1rem;
+  }
+
+  /* Страницы */
+  .page {
+    display: none;
+    animation: fadeIn 0.5s;
+  }
+  .page.active {
+    display: block;
+  }
+
+  @keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+  }
+
+  /* Главная */
+  .hero {
+    background: linear-gradient(rgba(0,0,0,0.4), rgba(0,0,0,0.4)), url('https://placehold.co/1200x600/8B4513/FFFFFF?text=Вкуснейшие+хинкалы') no-repeat center/cover;
+    padding: 4rem 2rem;
+    border-radius: var(--border-radius);
+    text-align: center;
+    color: var(--font-color);
+    margin-bottom: 2rem;
+  }
+  .hero h1 {
+    font-size: 2.5rem;
+    margin-bottom: 1rem;
+  }
+  .hero p {
+    font-size: 1.2rem;
+    max-width: 700px;
+    margin: 0 auto 2rem;
+  }
+  .btn {
+    display: inline-block;
+    padding: 0.8rem 1.5rem;
+    background-color: var(--primary);
+    color: var(--font-color);
+    border: none;
+    border-radius: var(--border-radius);
+    font-weight: bold;
+    font-size: 1rem;
+    cursor: pointer;
+    transition: background 0.3s, transform 0.2s;
+  }
+  .btn:hover {
+    background-color: var(--primary-dark);
+    transform: scale(1.05);
+  }
+
+  /* Особенности */
+  .features {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 1.5rem;
+    margin-bottom: 3rem;
+  }
+  .feature-card {
+    background: #fff8dc;
+    padding: 1.5rem;
+    border-radius: var(--border-radius);
+    box-shadow: var(--shadow);
+    text-align: center;
+    transition: box-shadow 0.3s, transform 0.3s;
+  }
+  .feature-card:hover {
+    box-shadow: 0 0 15px #ffd700;
+    transform: translateY(-5px);
+  }
+  .feature-icon {
+    font-size: 2.5rem;
+    color: #ffd700;
+  }
+
+  /* Заголовки и параграфы на страницах */
+  h2 {
+    color: #ffd700;
+    margin-bottom: 1rem;
+  }
+  /* Информация о доставке — сделаем золотой */
+  .delivery-info {
+    background: #fff8dc;
+    padding: 2rem;
+    margin-bottom: 2rem;
+    border-radius: var(--border-radius);
+    box-shadow: var(--shadow);
+    color: #222;
+    font-weight: bold;
+    border: 2px solid #ffd700;
+  }
+  /* Сделаем текст внутри этого блока золотым, чтобы выделялся */
+  .delivery-info p {
+    color: #b8860b; /* темно-золотой оттенок для текста */
+  }
+
+  /* Остальной стиль */
+  p {
+    font-size: 1.1rem;
+    max-width: 800px;
+    margin: 0 auto 1.5rem;
+  }
+
+  /* Страница товаров */
+  .intro {
+    text-align: center;
+    margin-bottom: 2rem;
+  }
+  /* Сделаем этот текст золотым */
+  .page-intro {
+    color: #FFD700;
+    text-align: center;
+    margin-bottom: 2rem;
+  }
+  .page-intro h2 {
+    font-size: 2rem;
+    margin-bottom: 1rem;
+  }
+  .page-intro p {
+    font-size: 1.1rem;
+  }
+
+  .hinkal-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 1.5rem;
+  }
+
+  /* Карточки товаров */
+  .hinkal-card {
+    background: linear-gradient(135deg, #8B4513, #D2691E);
+    border-radius: var(--border-radius);
+    overflow: hidden;
+    box-shadow: 0 0 10px #ffd700;
+    display: flex;
+    flex-direction: column;
+    transition: transform 0.3s, box-shadow 0.3s;
+  }
+  .hinkal-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 0 20px #ffd700;
+  }
+  .hinkal-image {
+    width: 100%;
+    height: 180px;
+    background-color: #ccc;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-style: italic;
+    font-size: 1rem;
+    padding: 0.5rem;
+    color: #fff;
+  }
+  .hinkal-content {
+    padding: 1rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+  }
+  .hinkal-title {
+    font-size: 1.3rem;
+    font-weight: bold;
+    color: #fff;
+  }
+  .hinkal-description {
+    font-size: 0.95rem;
+    color: #f0e68c;
+  }
+  /* Контроллер количества */
+  .quantity-selector {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+  }
+  .quantity-btn {
+    background: #f1f1f1;
+    border: none;
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    font-size: 1.2rem;
+    cursor: pointer;
+  }
+  .quantity-btn:hover {
+    background: #ddd;
+  }
+  .quantity-value {
+    min-width: 30px;
+    text-align: center;
+    font-weight: bold;
+    color: #fff;
+  }
+
+  /* Кнопки */
+  .add-to-cart-btn, .order-btn {
+    padding: 0.75rem;
+    border: none;
+    border-radius: var(--border-radius);
+    font-weight: bold;
+    cursor: pointer;
+    transition: background 0.3s, transform 0.2s;
+  }
+  .order-btn {
+    background: linear-gradient(135deg, #ffd700, #FFA500);
+    color: #222;
+  }
+  .order-btn:hover {
+    background: linear-gradient(135deg, #FFA500, #ffd700);
+    transform: scale(1.02);
+  }
+  .add-to-cart-btn {
+    background-color: #ffe4b5;
+    color: #333;
+  }
+  .add-to-cart-btn:hover {
+    background-color: #ffd700;
+    transform: scale(1.02);
+  }
+
+  /* Инструкция */
+  .instructions {
+    background: #fff8dc;
+    padding: 2rem;
+    border-radius: var(--border-radius);
+    box-shadow: var(--shadow);
+    margin-bottom: 2rem;
+  }
+  .step {
+    margin-bottom: 2rem;
+  }
+  .step h3 {
+    font-size: 1.4rem;
+    margin-bottom: 0.5rem;
+    display: flex;
+    align-items: center;
+  }
+  .step-number {
+    display: inline-block;
+    width: 30px;
+    height: 30px;
+    background-color: var(--primary);
+    color: var(--font-color);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: bold;
+    margin-right: 0.5rem;
+  }
+
+  /* Модальное окно */
+  .modal {
+    display: none;
+    position: fixed;
+    top: 0; left: 0; right:0; bottom:0;
+    background: rgba(0,0,0,0.7);
+    justify-content: center;
+    align-items: center;
+    z-index: 1000;
+  }
+  .modal-active {
+    display: flex;
+  }
+  .modal-content {
+    background: #fff8dc;
+    padding: 2rem;
+    border-radius: var(--border-radius);
+    max-width: 500px;
+    width: 90%;
+    text-align: center;
+  }
+  .modal-content h2 {
+    margin-bottom: 1rem;
+    color: var(--primary);
+  }
+  .modal-buttons {
+    display: flex;
+    justify-content: center;
+    gap: 1rem;
+    margin-top: 1.5rem;
+  }
+  .modal-btn {
+    padding: 0.75rem 1.2rem;
+    border: none;
+    border-radius: var(--border-radius);
+    font-weight: bold;
+    cursor: pointer;
+  }
+  .whatsapp-btn {
+    background-color: #25D366;
+    color: #fff;
+  }
+  .whatsapp-btn:hover {
+    background-color: #1DA851;
+  }
+  .cancel-btn {
+    background-color: #ccc;
+    color: #222;
+  }
+  .cancel-btn:hover {
+    background-color: #999;
+  }
+
+  /* Футер с логотипом */
+  footer {
+    background-color: #654321;
+    color: var(--font-color);
+    padding: 1.5rem;
+  }
+  .footer-content {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .footer-logo {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-weight: bold;
+    font-size: 1.4rem;
+    color: var(--gold);
+  }
+  .footer-logo-img {
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    overflow: hidden;
+    border: 2px solid var(--gold);
+  }
+  .footer-logo-img img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+  .footer-info {
+    text-align: right;
+  }
+
+  /* Адаптивность */
+  @media(max-width:768px){
+    .nav-links { display: none; flex-direction: column; position: absolute; top: 100%; left:0; right:0; background-color: #654321; padding: 1rem; }
+    .nav-links.active { display: flex; }
+    .mobile-menu-btn { display: block; }
+    .footer-content { flex-direction: column; text-align: center; }
+    .footer-info { text-align: center; }
+  }
+</style>
+</head>
+<body>
+<!-- Шапка с логотипом -->
+<nav>
+  <div class="nav-container">
+    <div class="logo">
+      <div class="footer-logo-img"><img src="https://images.unsplash.com/photo-1503023345310-bd7c1de61c7d?ixlib=rb-4.0.4&auto=format&fit=crop&w=50&q=80" alt="Логотип" /></div>
+      <span>Заира</span>
+    </div>
+    <button class="mobile-menu-btn"><i class="fas fa-bars"></i></button>
+    <div class="nav-links">
+      <a href="#" class="nav-link" data-page="home">Главная</a>
+      <a href="#" class="nav-link" data-page="products">Товары</a>
+      <a href="#" class="nav-link" data-page="instructions">Как заказать</a>
+      <a href="#" class="nav-link" data-page="cart">Корзина</a>
+    </div>
+  </div>
+</nav>
+
+<!-- Основной контент -->
+<div class="container">
+  <!-- Главная -->
+  <div id="home" class="page active">
+    <div class="hero">
+      <h1>Вкуснейшие хинкалы на заказ</h1>
+      <p>Более 20 видов традиционных дагестанских хинкалов приготовленных по старинным рецептам</p>
+      <a href="#" class="btn" data-page="products">Заказать сейчас</a>
+    </div>
+    <div class="features">
+      <div class="feature-card">
+        <div class="feature-icon"><i class="fas fa-cheese"></i></div>
+        <h3>Свежие ингредиенты</h3>
+        <p>Мы используем только свежие и качественные продукты для приготовления наших хинкалов</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon"><i class="fas fa-chef-hat"></i></div>
+        <h3>Опытный повар</h3>
+        <p>Заира готовит хинкалы по традиционным рецептам, передающимся из поколения в поколение</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon"><i class="fas fa-truck"></i></div>
+        <h3>Быстрая доставка</h3>
+        <p>Доставляем заказы быстро и аккуратно, чтобы вы могли насладиться горячими хинкалами</p>
+      </div>
+    </div>
+    <div class="delivery-info">
+      <h2>Информация о доставке</h2>
+      <p>Данный сайт был создан для удобства клиентов, чтобы вы могли легко выбрать и заказать любимые хинкалы.</p>
+      <p><strong>Доставка оплачивается отдельно</strong> и зависит от расстояния и способа доставки. Мы доставляем заказы через службы такси, стоимость доставки рассчитывается индивидуально и оплачивается отдельно от заказа.</p>
+      <p>Пожалуйста, укажите адрес доставки и рассчитайте стоимость при оформлении заказа.</p>
+    </div>
+  </div>
+
+  <!-- Страница товаров -->
+  <div id="products" class="page">
+    <div class="intro page-intro">
+      <h2>Наши хинкалы</h2>
+      <p>Выберите из более чем 20 видов традиционных дагестанских хинкалов. Укажите желаемое количество и добавляйте в корзину.</p>
+    </div>
+    <div class="hinkal-grid" id="hinkal-grid"></div>
+  </div>
+
+  <!-- Страница инструкции -->
+  <div id="instructions" class="page">
+    <h2>Как заказать хинкалы</h2>
+    <div class="instructions">
+      <div class="step">
+        <h3><span class="step-number">1</span>Выберите товар</h3>
+        <p>Перейдите на страницу "Товары" и выберите понравившиеся виды хинкалов. Укажите необходимое количество в килограммах.</p>
+      </div>
+      <div class="step">
+        <h3><span class="step-number">2</span>Добавьте в корзину</h3>
+        <p>Нажмите кнопку "Добавить в корзину" под выбранным товаром.</p>
+      </div>
+      <div class="step">
+        <h3><span class="step-number">3</span>Перейдите в корзину</h3>
+        <p>На странице "Корзина" вы можете просмотреть добавленные товары и нажать "Заказать" для оформления.</p>
+      </div>
+      <div class="step">
+        <h3><span class="step-number">4</span>Подтвердите заказ в WhatsApp</h3>
+        <p>Нажмите кнопку "Заказать" — появится окно, перейдите в WhatsApp, подтвердите заказ и укажите адрес доставки.</p>
+      </div>
+      <div class="step">
+        <h3><span class="step-number">5</span>Доставка и оплата</h3>
+        <p>Доставка оплачивается отдельно, стоимость рассчитывается по вашему адресу. Можно оплатить картой или наличными при доставке.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Страница корзины -->
+  <div id="cart" class="page">
+    <h2>Корзина</h2>
+    <div id="cart-items">Здесь будут отображаться выбранные товары.</div>
+    <div style="margin-top:20px; text-align:center;">
+      <button class="btn" id="btn-place-order">Заказать</button>
+    </div>
+  </div>
+</div>
+
+<!-- Модальное окно -->
+<div class="modal" id="order-modal">
+  <div class="modal-content">
+    <h2>Как заказать?</h2>
+    <p>1. Нажмите кнопку "Перейти в WhatsApp" ниже</p>
+    <p>2. В открывшемся чате будет готовое сообщение с вашим заказом</p>
+    <p>3. Укажите ваш адрес для доставки и условия оплаты</p>
+    <p>4. Подтвердите заказ и ожидайте доставку</p>
+    <div class="modal-buttons">
+      <button class="modal-btn whatsapp-btn" id="confirm-order">Перейти в WhatsApp</button>
+      <button class="modal-btn cancel-btn" id="cancel-order">Отменить</button>
+    </div>
+  </div>
+</div>
+
+<!-- Футер с логотипом -->
+<footer>
+  <div class="footer-content">
+    <div class="footer-logo">
+      <div class="footer-logo-img"><img src="https://images.unsplash.com/photo-1503023345310-bd7c1de61c7d?ixlib=rb-4.0.4&auto=format&fit=crop&w=50&q=80" alt="Логотип" /></div>
+      <span>Заира</span>
+    </div>
+    <div class="footer-info">
+      <p>Режим работы: с 10:00 до 22:00</p>
+      <p>Телефон: +7 (999) 999-99-99</p>
+    </div>
+  </div>
+</footer>
+
+<script>
+  // Данные о хинкалах
+  const hinkalTypes = [
+    { name: "Классические хинкалы", description: "Традиционные дагестанские хинкалы с сочной бараниной и ароматным бульоном.", image: "" },
+    { name: "Хинкалы с говядиной", description: "Нежные хинкалы с начинкой из отборной говядины и специй.", image: "" },
+    { name: "Хинкалы с курицей", description: "Диетический вариант с куриным филе и зеленью.", image: "" },
+    { name: "Хинкалы с тыквой", description: "Вегетарианские хинкалы с тыквой, луком и традиционными специями.", image: "" },
+    { name: "Хинкалы с картофелем", description: "Сытные хинкалы с картофельной начинкой и луком.", image: "" },
+    { name: "Хинкалы с творогом", description: "Нежные хинкалы с творожной начинкой и зеленью.", image: "" },
+    { name: "Хинкалы с грибами", description: "Ароматные хинкалы с лесными грибами и луком.", image: "" },
+    { name: "Хинкалы с сыром", description: "Хинкалы с начинкой из расплавленного сыра и зеленью.", image: "" },
+    { name: "Хинкалы с печенью", description: "Питательные хинкалы с начинкой из печени и лука.", image: "" },
+    { name: "Хинкалы с крапивой", description: "Традиционные хинкалы с начинкой из крапивы и яйца.", image: "" },
+    { name: "Хинкалы с черемшой", description: "Ароматные хинкалы с черемшой и творогом.", image: "" },
+    { name: "Хинкалы с мятой", description: "Освежающие хинкалы с мятой и бараниной.", image: "" },
+    { name: "Хинкалы с яйцом и луком", description: "Простая и вкусная начинка из яйца и зеленого лука.", image: "" },
+    { name: "Хинкалы с рыбой", description: "Необычные хинкалы с начинкой из рыбы и специй.", image: "" },
+    { name: "Хинкалы с индейкой", description: "Диетические хинкалы с нежным мясом индейки.", image: "" },
+    { name: "Хинкалы с бараниной и тыквой", description: "Сочетание нежной баранины и сладковатой тыквы.", image: "" },
+    { name: "Хинкалы с чечевицей", description: "Питательные хинкалы с начинкой из чечевицы и лука.", image: "" },
+    { name: "Хинкалы со шпинатом", description: "Полезные хинкалы со шпинатом и сыром.", image: "" },
+    { name: "Хинкалы с кинзой и петрушкой", description: "Ароматные хинкалы с зеленью.", image: "" },
+    { name: "Хинкалы аварские", description: "Особые хинкалы по старинному аварскому рецепту.", image: "" }
+  ];
+
+  let cartItems = [];
+
+  // Мобильное меню
+  document.querySelector('.mobile-menu-btn').addEventListener('click', () => {
+    document.querySelector('.nav-links').classList.toggle('active');
+  });
+  document.addEventListener('click', (e) => {
+    const menu = document.querySelector('.nav-links');
+    const btn = document.querySelector('.mobile-menu-btn');
+    if (!menu.contains(e.target) && !btn.contains(e.target)) {
+      menu.classList.remove('active');
+    }
+  });
+
+  // Навигация
+  document.querySelectorAll('.nav-link').forEach(link => {
+    link.addEventListener('click', e => {
+      e.preventDefault();
+      showPage(link.getAttribute('data-page'));
+      document.querySelector('.nav-links').classList.remove('active');
+    });
+  });
+  document.querySelector('.btn[data-page]').addEventListener('click', (e) => {
+    e.preventDefault();
+    showPage(e.target.getAttribute('data-page'));
+  });
+  function showPage(pageId) {
+    document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+    document.getElementById(pageId).classList.add('active');
+    window.scrollTo(0,0);
+    if (pageId==='cart') { renderCart(); }
+  }
+
+  // Создаем карточки товаров
+  const hinkalGrid = document.getElementById('hinkal-grid');
+  hinkalTypes.forEach((hinkal, index) => {
+    const card = document.createElement('div');
+    card.className='hinkal-card';
+    card.innerHTML = `
+      <div class="hinkal-image">${hinkal.name}</div>
+      <div class="hinkal-content">
+        <h3 class="hinkal-title">${hinkal.name}</h3>
+        <p class="hinkal-description">${hinkal.description}</p>
+        <div class="quantity-selector">
+          <button class="quantity-btn minus" data-id="${index}">-</button>
+          <span class="quantity-value" data-id="${index}">1</span>
+          <button class="quantity-btn plus" data-id="${index}">+</button>
+        </div>
+        <button class="add-to-cart-btn" data-id="${index}">Добавить в корзину</button>
+      </div>
+    `;
+    hinkalGrid.appendChild(card);
+  });
+  // Обработчики изменения количества
+  document.querySelectorAll('.quantity-btn.minus').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const id=btn.getAttribute('data-id');
+      const valEl=document.querySelector(`.quantity-value[data-id="${id}"]`);
+      let val=parseInt(valEl.textContent);
+      if (val>1) { val--; valEl.textContent=val; }
+    });
+  });
+  document.querySelectorAll('.quantity-btn.plus').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const id=btn.getAttribute('data-id');
+      const valEl=document.querySelector(`.quantity-value[data-id="${id}"]`);
+      let val=parseInt(valEl.textContent);
+      val++; valEl.textContent=val;
+    });
+  });
+  // Добавление в корзину
+  document.querySelectorAll('.add-to-cart-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const id=btn.getAttribute('data-id');
+      const quantity=parseInt(document.querySelector(`.quantity-value[data-id="${id}"]`).textContent);
+      const item={
+        name: hinkalTypes[id].name,
+        description: hinkalTypes[id].description,
+        quantity: quantity
+      };
+      cartItems.push(item);
+      alert(`"${item.name}" добавлено в корзину`);
+    });
+  });
+  // Заказать (открывает инструкцию)
+  document.querySelectorAll('.order-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      showPage('instructions');
+    });
+  });
+  // Модальное окно
+  const modal=document.getElementById('order-modal');
+  const confirmBtn=document.getElementById('confirm-order');
+  const cancelBtn=document.getElementById('cancel-order');
+
+  confirmBtn.addEventListener('click', () => {
+    if (cartItems.length===0){ alert('Корзина пуста!'); return; }
+    let msg='Здравствуйте! Я хочу заказать:\n';
+    cartItems.forEach(i => { msg+=`${i.name} - ${i.quantity} кг\n`; });
+    const urlMsg=encodeURIComponent(msg);
+    window.open(`https://wa.me/79999999999?text=${urlMsg}`, '_blank');
+    modal.classList.remove('modal-active');
+  });
+  cancelBtn.addEventListener('click', ()=>{ modal.classList.remove('modal-active'); });
+  window.addEventListener('click', e => { if(e.target===modal){ modal.classList.remove('modal-active'); } });
+  // Заказ из корзины
+  document.getElementById('btn-place-order').addEventListener('click', ()=> {
+    if (cartItems.length===0){ alert('Корзина пуста!'); return; }
+    let msg='Здравствуйте! Я хочу заказать:\n'+cartItems.map(i=>`${i.name} - ${i.quantity} кг`).join('\n');
+    const urlMsg=encodeURIComponent(msg);
+    window.open(`https://wa.me/79999999999?text=${urlMsg}`, '_blank');
+  });
+  // Рендер корзины
+  function renderCart() {
+    const container=document.getElementById('cart-items');
+    container.innerHTML='';
+    if (cartItems.length===0){ 
+      // Золотой текст "Корзина пуста"
+      container.innerHTML='<p style="color:#FFD700; font-weight:bold;">Корзина пуста</p>'; 
+      document.getElementById('btn-place-order').style.display='none'; 
+      return; 
+    }
+    document.getElementById('btn-place-order').style.display='inline-block';
+    cartItems.forEach((item, index) => {
+      const div=document.createElement('div');
+      div.style.border='1px solid #ccc';
+      div.style.padding='10px';
+      div.style.marginBottom='10px';
+      div.innerHTML=`
+        <strong>${item.name}</strong><br>
+        Количество: ${item.quantity} кг
+      `;
+      const remBtn=document.createElement('button');
+      remBtn.textContent='Удалить';
+      remBtn.className='btn';
+      remBtn.style.marginTop='5px';
+      remBtn.addEventListener('click', ()=> {
+        cartItems.splice(index,1);
+        renderCart();
+      });
+      div.appendChild(remBtn);
+      container.appendChild(div);
+    });
+  }
+</script>
+</body>
+</html>
